@@ -64,14 +64,14 @@
 
 // Kartu keahlian dan proyek: miring mengikuti arah kursor (efek 3D)
 (function () {
-  var cards = document.querySelectorAll(".stack-card, .proj, .contact-card");
+  var cards = document.querySelectorAll(".stack-card, .proj, .contact-card, .about-card");
   if (!cards.length || !window.matchMedia("(hover: hover)").matches ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   cards.forEach(function (c) {
     c.addEventListener("mousemove", function (e) {
       var r = c.getBoundingClientRect();
-      var k = c.classList.contains("contact-card") ? 4 : 9;
+      var k = (c.classList.contains("contact-card") || c.classList.contains("about-card")) ? 4 : 9;
       var px = (e.clientX - r.left) / r.width - 0.5;
       var py = (e.clientY - r.top) / r.height - 0.5;
       c.style.setProperty("--ry", (px * k).toFixed(2) + "deg");
@@ -107,9 +107,8 @@
   });
 
   // Tentang saya
-  document.querySelectorAll("#tentang .wrap > p, #tentang .facts").forEach(function (el, i) {
-    add(el, (i + 1) * 100);
-  });
+  var ab = document.querySelector(".about-card");
+  if (ab) add(ab, 100);
 
   // Kartu dan linimasa: muncul satu per satu
   [".stack-grid > *", ".projects > *", ".tl > li"].forEach(function (sel) {
